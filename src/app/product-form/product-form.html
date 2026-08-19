@@ -1,0 +1,301 @@
+<div class="form-page">
+
+  <div class="form-card">
+
+    <!-- Header -->
+
+    <div class="form-header">
+
+      <h1>➕ Add New Product</h1>
+
+      <p>
+        Enter the product details below
+      </p>
+
+    </div>
+
+
+    <!-- Success -->
+
+    <div
+      class="success-message"
+      *ngIf="successMessage"
+    >
+
+      {{ successMessage }}
+
+    </div>
+
+
+    <!-- Error -->
+
+    <div
+      class="error-message"
+      *ngIf="errorMessage"
+    >
+
+      {{ errorMessage }}
+
+    </div>
+
+
+    <!-- Form -->
+
+    <form
+      [formGroup]="productForm"
+      (ngSubmit)="submitProduct()"
+    >
+
+
+      <!-- Title -->
+
+      <div class="form-group">
+
+        <label for="title">
+          Product Title
+        </label>
+
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          placeholder="Enter product title"
+        >
+
+        <div
+          class="validation-error"
+          *ngIf="
+            title?.touched &&
+            title?.hasError('required')
+          "
+        >
+
+          Product title is required.
+
+        </div>
+
+
+        <div
+          class="validation-error"
+          *ngIf="
+            title?.touched &&
+            title?.hasError('minlength')
+          "
+        >
+
+          Title must contain at least 3 characters.
+
+        </div>
+
+      </div>
+
+
+      <!-- Price -->
+
+      <div class="form-group">
+
+        <label for="price">
+          Price
+        </label>
+
+        <input
+          id="price"
+          type="number"
+          formControlName="price"
+          placeholder="Enter price"
+          step="0.01"
+        >
+
+        <div
+          class="validation-error"
+          *ngIf="
+            price?.touched &&
+            price?.hasError('required')
+          "
+        >
+
+          Price is required.
+
+        </div>
+
+
+        <div
+          class="validation-error"
+          *ngIf="
+            price?.touched &&
+            price?.hasError('min')
+          "
+        >
+
+          Price must be greater than 0.
+
+        </div>
+
+      </div>
+
+
+      <!-- Description -->
+
+      <div class="form-group">
+
+        <label for="description">
+          Description
+        </label>
+
+        <textarea
+          id="description"
+          formControlName="description"
+          placeholder="Enter product description"
+          rows="5"
+        ></textarea>
+
+
+        <div
+          class="validation-error"
+          *ngIf="
+            description?.touched &&
+            description?.hasError('required')
+          "
+        >
+
+          Description is required.
+
+        </div>
+
+
+        <div
+          class="validation-error"
+          *ngIf="
+            description?.touched &&
+            description?.hasError('minlength')
+          "
+        >
+
+          Description must contain at least 10 characters.
+
+        </div>
+
+      </div>
+
+
+      <!-- Category -->
+
+      <div class="form-group">
+
+        <label for="category">
+          Category
+        </label>
+
+        <select
+          id="category"
+          formControlName="category"
+        >
+
+          <option value="">
+            Select Category
+          </option>
+
+          <option value="electronics">
+            Electronics
+          </option>
+
+          <option value="jewelery">
+            Jewelry
+          </option>
+
+          <option value="men's clothing">
+            Men's Clothing
+          </option>
+
+          <option value="women's clothing">
+            Women's Clothing
+          </option>
+
+        </select>
+
+
+        <div
+          class="validation-error"
+          *ngIf="
+            category?.touched &&
+            category?.hasError('required')
+          "
+        >
+
+          Please select a category.
+
+        </div>
+
+      </div>
+
+
+      <!-- Image -->
+
+      <div class="form-group">
+
+        <label for="image">
+          Image URL
+        </label>
+
+        <input
+          id="image"
+          type="url"
+          formControlName="image"
+          placeholder="https://example.com/image.jpg"
+        >
+
+
+        <div
+          class="validation-error"
+          *ngIf="
+            image?.touched &&
+            image?.hasError('required')
+          "
+        >
+
+          Image URL is required.
+
+        </div>
+
+      </div>
+
+
+      <!-- Buttons -->
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="cancel()"
+          [disabled]="submitting"
+        >
+
+          Cancel
+
+        </button>
+
+
+        <button
+          type="submit"
+          class="submit-button"
+          [disabled]="submitting"
+        >
+
+          <span *ngIf="!submitting">
+            ➕ Add Product
+          </span>
+
+          <span *ngIf="submitting">
+            Adding Product...
+          </span>
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
