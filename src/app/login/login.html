@@ -1,64 +1,50 @@
 <div class="login-page">
-  <div class="login-card">
-    <div class="login-header">
-      <h1> Product Management</h1>
-      <p>Sign in to continue</p>
-    </div>
+
+  <div class="login-box">
+
+    <h2>Login</h2>
+
     <form [formGroup]="loginForm" (ngSubmit)="login()">
 
-      <div class="form-group">
-        <label>Username</label>
-        <input
-          type="text"
-          formControlName="username"
-          placeholder="Enter username"
-        >
-        @if (
-          loginForm.get('username')?.touched &&
-          loginForm.get('username')?.invalid
-        ) {
-          <small class="error">
-            Username is required
-          </small>
-        }
+ 
 
-      </div>
+      <label>Username</label>
 
-      <div class="form-group">
-        <label>Password</label>
-        <input
-          type="password"
-          formControlName="password"
-          placeholder="Enter password"
-        >
-        @if (
-          loginForm.get('password')?.touched &&
-          loginForm.get('password')?.invalid
-        ) {
-          <small class="error">
-            Password is required
-          </small>
-        }
-      </div>
-
-      @if (errorMessage) {
-        <div class="api-error">
-          {{ errorMessage }}
-        </div>
-
-      }
-
-      <button
-        type="submit"
-        [disabled]="loginForm.invalid || loading"
+      <input
+        type="text"
+        formControlName="username"
+        placeholder="Enter username"
       >
 
-        @if (loading) {
-          Logging in...
-        } @else {
-          Login
-        }
+      <p
+        class="error"
+        *ngIf="loginForm.get('username')?.touched &&
+               loginForm.get('username')?.invalid"
+      >
+        Username is required.
+      </p>
 
+
+    
+
+      <label>Password</label>
+
+      <input
+        type="password"
+        formControlName="password"
+        placeholder="Enter password"
+      >
+
+      <p
+        class="error"
+        *ngIf="loginForm.get('password')?.touched &&
+               loginForm.get('password')?.invalid"
+      >
+        Password must be at least 6 characters.
+      </p>
+
+      <button type="submit">
+        Login
       </button>
 
     </form>
