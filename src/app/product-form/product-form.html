@@ -2,11 +2,11 @@
 
   <div class="form-card">
 
-    <!-- Header -->
+    
 
     <div class="form-header">
 
-      <h1>➕ Add New Product</h1>
+      <h1>Add New Product</h1>
 
       <p>
         Enter the product details below
@@ -15,19 +15,15 @@
     </div>
 
 
-    <!-- Success -->
+    
 
     <div
       class="success-message"
       *ngIf="successMessage"
     >
-
       {{ successMessage }}
-
     </div>
 
-
-    <!-- Error -->
 
     <div
       class="error-message"
@@ -39,7 +35,7 @@
     </div>
 
 
-    <!-- Form -->
+    
 
     <form
       [formGroup]="productForm"
@@ -47,8 +43,7 @@
     >
 
 
-      <!-- Title -->
-
+     
       <div class="form-group">
 
         <label for="title">

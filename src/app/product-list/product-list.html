@@ -1,182 +1,74 @@
 <div class="products-page">
+
   <nav class="navbar">
-    <div class="brand">
-      🛍️ Product Store
-    </div>
-    <div class="nav-actions">
-      <button
-        class="add-product-button"
-        (click)="addProduct()"
-      > + Add Product </button>
+    <h2>Product Store</h2>
 
-      <button
-        class="logout-button"
-        (click)="logout()"
-      >
-        Logout
-      </button>
-    </div>
-  </nav>
-  <header class="page-header">
-    <div>
-      <h1> Products </h1>
-      <p> Manage and explore your products </p>
-    </div>
-
-    <button
-      class="toggle-button"
-      (click)="toggleProducts()"
-    >
-      {{ showProducts
-        ? 'Hide Products'
-        : 'Show Products'
-      }}
+    <button (click)="logout()">
+      Logout
     </button>
+  </nav>
+
+  <header class="page-header">
+    <h1>Products</h1>
+    <p>Manage and explore your products</p>
   </header>
 
-  <div
-    class="loading"
-    *ngIf="loading"
-  >
-    <div class="spinner"></div>
-    <p> Loading products... </p>
-
+  <div *ngIf="loading">
+    <p>Loading products...</p>
   </div>
-  <div
-    class="error-box"
-    *ngIf="
-      !loading &&
-      errorMessage
-    "
-  >
-    <h3> ⚠️ Something went wrong </h3>
-    <p>
-      {{ errorMessage }}
-    </p>
-    <button
-      (click)="loadProducts()"
-    > Try Again </button>
-  </div>
-  <div
-    class="products-container"
-    *ngIf="
-      !loading &&
-      !errorMessage &&
-      showProducts
-    "
-  >
-    <div
-      class="no-products"
-      *ngIf="
-        products.length === 0
-      "
-    >
-      <h2>
-        No products available
-      </h2>
 
-      <p>
-        There are currently no products.
-      </p>
+  <div *ngIf="!loading && errorMessage">
+    <p>{{ errorMessage }}</p>
+    <button (click)="loadProducts()">Try Again</button>
+  </div>
+
+  <div *ngIf="!loading && !errorMessage">
+
+    <div *ngIf="products.length === 0">
+      <h2>No products available</h2>
     </div>
 
-    <div
-      class="product-grid"
-      *ngIf="
-        products.length > 0 " >
+    <div class="product-grid" *ngIf="products.length > 0">
+
       <div
         class="product-card"
-        *ngFor="
-          let product of products
-        "
-        [ngClass]="
-          getPriceClass(product.price)
-        "
+        *ngFor="let product of products"
       >
-        <div class="image-container">
-          <img
-            [src]="product.image"
 
-            [alt]="product.title"
-          >
-        </div>
-        <div class="product-info">
-          <span class="category">
-            {{ product.category }}
-          </span>
-          <h2> {{ product.title }} </h2>
+        <img
+          [src]="product.image"
+          [alt]="product.title"
+        >
 
-          <div class="rating">
-            <span
-              class="stars"
-              *ngIf="product.rating"
-            >
-              ⭐
-              {{ product.rating.rate }}
-            </span>
+        <span>{{ product.category }}</span>
 
-            <span
-              class="review-count"
-              *ngIf="product.rating"
-            >
+        <h2>{{ product.title }}</h2>
 
-              ({{ product.rating.count }}
-              reviews)
+        <p *ngIf="product.rating">
+          Rating: {{ product.rating.rate }}
+          ({{ product.rating.count }} reviews)
+        </p>
 
-            </span>
+        <p *ngIf="!product.rating">
+          No rating available
+        </p>
 
+        <p>
+          {{ product.description }}
+        </p>
 
-            <span
-              class="no-rating"
-              *ngIf="!product.rating"
-            >
+        <h3>
+          ${{ product.price }}
+        </h3>
 
-              No rating available
+        <button>
+          Add to Cart
+        </button>
 
-            </span>
-
-          </div>
-
-
-          <!-- DESCRIPTION -->
-
-          <p class="description">
-
-            {{ product.description }}
-
-          </p>
-
-
-          <!-- FOOTER -->
-
-          <div class="product-footer">
-            <span class="price">
-
-              ${{ product.price }}
-
-            </span>
-            <button
-              class="cart-button"
-            >
-
-              Add to Cart
-
-            </button>
-          </div>
-
-        </div>
       </div>
+
     </div>
+
   </div>
-  <div
-    class="hidden-message"
-    *ngIf="
-      !loading &&
-      !showProducts &&
-      !errorMessage
-    "
-  >
-   <h2>  Products are hidden </h2>
-    <p> Click "Show Products" to view them. </p>
-  </div>
+
 </div>
