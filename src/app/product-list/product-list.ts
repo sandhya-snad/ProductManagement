@@ -2,6 +2,8 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { ProductService } from '../service/product.service';
+import { AuthService } from '../service/auth.service';
+import { Product } from '../product';
 
 @Component({
   selector: 'app-product-list',
@@ -12,14 +14,15 @@ import { ProductService } from '../service/product.service';
 })
 export class ProductList implements OnInit, OnDestroy {
 
-  products: any[] = [];
+  products: Product[] = [];
   showProducts = true;
   loading = false;
   errorMessage = '';
 
   constructor(
     private productService: ProductService,
-    private router: Router
+    private router: Router,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -35,7 +38,7 @@ export class ProductList implements OnInit, OnDestroy {
     this.errorMessage = '';
 
     this.productService.getProducts().subscribe({
-      next: (data: any[]) => {
+      next: (data: Product[]) => {
         this.products = data;
         this.loading = false;
       },
@@ -48,11 +51,11 @@ export class ProductList implements OnInit, OnDestroy {
   }
 
   addProduct(): void {
-    this.router.navigate(['/product-form']);
+    this.router.navigate(['/add-product']);
   }
 
   logout(): void {
-    localStorage.removeItem('isLoggedIn');
+    this.authService.logout();
     this.router.navigate(['/login']);
   }
 

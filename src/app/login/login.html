@@ -47,6 +47,10 @@
         Login
       </button>
 
+      <p class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
     </form>
 
   </div>

@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { AuthService } from '../service/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -10,6 +12,13 @@ import { CommonModule } from '@angular/common';
   styleUrl: './login.scss'
 })
 export class Login {
+
+  errorMessage = '';
+
+  constructor(
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
   loginForm = new FormGroup({
 
@@ -24,14 +33,26 @@ export class Login {
 
   });
 
-  login() {
+  login(): void {
 
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
     }
 
-    console.log('Login form submitted');
-    console.log(this.loginForm.value);
+    this.errorMessage = '';
+
+    const username = this.loginForm.controls.username.value ?? '';
+    const password = this.loginForm.controls.password.value ?? '';
+
+    this.authService.login(username, password).subscribe({
+      next: ({ token }) => {
+        this.authService.saveToken(token);
+        this.router.navigate(['/products']);
+      },
+      error: () => {
+        this.errorMessage = 'Invalid username or password.';
+      }
+    });
   }
 }
